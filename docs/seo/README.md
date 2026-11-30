@@ -29,7 +29,7 @@ El layout `Base` centraliza metadatos y admite `ogType`, `structuredData`, `brea
 
 ## Comprobaciones de cada cambio
 
-Desde NewLanding:
+Desde Landing:
 
 ```sh
 pnpm run check

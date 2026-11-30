@@ -10,7 +10,7 @@ El smoke de producción falla por DNS. gh auth status informa token inválido pa
 
 ## Ejecutar desde una terminal con red y autenticación válida
 
-Desde NewLanding, reparar la autenticación local si hace falta. Comprobar identidad efectiva antes de cualquier operación autenticada:
+Desde Landing, reparar la autenticación local si hace falta. Comprobar identidad efectiva antes de cualquier operación autenticada:
 
 ```bash
 gh auth login --hostname github.com
