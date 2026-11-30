@@ -39,12 +39,12 @@ const { badge, title, description, button, enable } = data.frontmatter;
 
         <div class="diagnostic-card relative z-10 rounded-2xl border border-border bg-ink-raised px-6 py-12 text-center shadow-xl md:px-12 md:py-16">
           {badge && (
-            <span class="inline-flex rounded-full bg-secondary px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+            <p class="text-xs font-semibold uppercase tracking-wider text-gray">
               {badge}
-            </span>
+            </p>
           )}
           <h2
-            class="mt-4 font-bold text-text-light"
+            class:list={["font-bold text-text-light", badge && "mt-3"]}
             style="font-size: clamp(1.875rem, 4vw, 2.25rem); text-wrap: balance;"
           >
             {title}

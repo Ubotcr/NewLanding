@@ -1,8 +1,8 @@
 ---
 enable: true
 badge: "Admisión · Diagnóstico"
-title: "Descubre tu nivel con el Examen Diagnóstico"
-description: "Responde nuestro examen diagnóstico gratuito y descubre en qué punto estás de cara a tu examen de admisión (PAA, UCR, UNA, TEC). Ideal para empezar a prepararte hoy."
+title: "Medí tu nivel con el Examen Diagnóstico"
+description: "Respondé el examen diagnóstico gratuito y mirá en qué punto estás para la prueba de admisión (PAA, UCR, UNA, TEC). Al terminar sabés exactamente qué temas repasar primero."
 button:
   enable: true
   label: "Hacer el diagnóstico"

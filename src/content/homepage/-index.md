@@ -1,5 +1,5 @@
 ---
 banner:
-  title: "Tu preparación <mark>sigue con Ubot</mark>"
-  content: "De lo que aprendes en el cole a tu camino a la U. Elige lo que necesitas practicar hoy y avanza a tu ritmo."
+  title: "Practicá para Estandarizadas y Admisión"
+  content: "Ejercicios, simulacros y tutor de Matemáticas para el cole o para entrar a la UCR, UNA y TEC. Elegí qué necesitás repasar hoy y avanzá a tu ritmo."
 ---

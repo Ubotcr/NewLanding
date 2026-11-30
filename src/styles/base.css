@@ -98,7 +98,7 @@ img {
 }
 
 mark {
-  @apply bg-transparent text-link;
+  @apply bg-transparent text-inherit;
 }
 
 .material-symbols-rounded {

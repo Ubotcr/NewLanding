@@ -1,17 +1,17 @@
 ---
 enable: true
-title: ¿Por qué elegir Ubot?
+title: Hecho para estudiar en Costa Rica
 feature_list:
-  - title: Disponible 24/7
+  - title: A tu horario, sin depender de academia
     icon: schedule
-    content: Practica a la hora que sea, desde cualquier dispositivo. No dependes de horarios de clase ni de academia.
-  - title: Educación accesible
+    content: Practicá cuando podás —en el bus, de noche o antes de clase— sin horarios fijos ni traslados.
+  - title: Gratis para empezar, claro en colones
     icon: price_check
-    content: Herramientas de preparación de calidad sin costo de entrada. El plan Premium cuesta menos que un combo de comida rápida al mes.
-  - title: Aprendizaje personalizado
+    content: Podés usar el diagnóstico, los exámenes diarios y el chat sin pagar. Si querés más volumen, el plan Premium cuesta menos que un combo al mes.
+  - title: Enfocado en lo que más te cuesta
     icon: psychology
-    content: Recibe retroalimentación inmediata y enfocada en los temas donde tú necesitas mejorar.
-  - title: Experiencia Móvil y App PWA
+    content: Cada práctica te muestra dónde fallás para que repasés esos temas en lugar de repetir lo que ya dominás.
+  - title: Pensado para el celular
     icon: smartphone
-    content: Funciona de manera óptima en celular. Instala Ubot directamente como aplicación desde tu navegador y lleva tus estudios a cualquier parte.
+    content: Funciona directo desde el navegador sin ocupar espacio y podés instalarlo como app PWA en segundos.
 ---

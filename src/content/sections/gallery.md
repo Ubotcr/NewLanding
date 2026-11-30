@@ -1,7 +1,7 @@
 ---
 enable: true
 title: Así se ve Ubot en acción
-subtitle: Interfaz diseñada para un aprendizaje sin distracciones.
+subtitle: Capturas reales de los exámenes, el chat, las rutas y los rankings.
 
 images:
   - src: "/images/promo/admisionInicio.png"

@@ -1,39 +1,57 @@
 ---
 import { Image } from "astro:assets";
-import ubitBooks from "@/assets/ubit-books.webp";
+import { resolvePublicImage } from "@/lib/utils/image";
 import SectionHeader from "@/components/SectionHeader.astro";
 import { estandarizadas, mathFeatures } from "@/config/preparation";
 interface Props {
   detailed?: boolean;
 }
 const { detailed = false } = Astro.props;
+const previewImg = resolvePublicImage("/images/promo/estandarizadasPractica.png");
 ---
 
 <section class="px-4 py-12 md:py-20">
   <div class="container mx-auto max-w-5xl">
     <SectionHeader
+      align="left"
       title="Matemáticas para las Estandarizadas"
-      subtitle="Un piloto para secundaria académica diurna, con práctica y apoyo para repasar lo que aprendes en clase."
+      subtitle="Un piloto para secundaria académica diurna, con práctica y apoyo para repasar lo que aprendés en clase."
     />
-    <div class="grid items-center gap-8 md:grid-cols-[0.7fr_1fr] md:gap-12">
-      <Image
-        src={ubitBooks}
-        alt=""
-        width={320}
-        loading="lazy"
-        decoding="async"
-        class="mx-auto h-auto w-36 md:w-56"
-      />
+    <div class="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+      <figure class="overflow-hidden rounded-xl border border-border bg-card shadow-md">
+        {previewImg ? (
+          <Image
+            src={previewImg}
+            alt="Pantalla de práctica por tema en Ubot Estandarizadas"
+            widths={[480, 960]}
+            sizes="(max-width: 1023px) 100vw, 560px"
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+        ) : (
+          <img
+            src="/images/promo/estandarizadasPractica.png"
+            alt="Pantalla de práctica por tema en Ubot Estandarizadas"
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+        )}
+        <figcaption class="border-t border-border px-4 py-2.5 text-xs text-gray">
+          Práctica por tema en Ubot Estandarizadas
+        </figcaption>
+      </figure>
       <div>
         <ul class="space-y-5">
           {
             mathFeatures.map((feature) => (
               <li>
                 <>
-                  <h3 class="text-lg font-semibold text-text-light">
+                  <h3 class="text-base font-semibold text-text-light">
                     {feature.title}
                   </h3>
-                  <p class="mt-2 text-sm leading-relaxed text-text">
+                  <p class="mt-1 text-sm leading-relaxed text-text">
                     {feature.description}
                   </p>
                 </>
@@ -41,17 +59,17 @@ const { detailed = false } = Astro.props;
             ))
           }
         </ul>
-        <p class="mt-6 text-sm text-gray">
+        <p class="mt-6 text-xs text-gray">
           Las actividades, preguntas y materiales dependen del catálogo
           disponible.
         </p>
         <a
-          class="btn btn-primary mt-6"
+          class="btn btn-primary mt-5"
           href={detailed ? estandarizadas.app : estandarizadas.page}
           >{
             detailed
               ? estandarizadas.entryLabel
-              : "Conoce el piloto de Matemáticas"
+              : "Conocé el piloto de Matemáticas"
           }</a
         >
       </div>

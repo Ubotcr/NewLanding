@@ -18,7 +18,7 @@ pricing_plans:
       link: "https://chat.ubotcr.com"
       enable: true
   - name: Ubot Premium
-    description: Todo el potencial de la IA para asegurar tu cupo
+    description: Más consultas, exámenes semanales completos y práctica sin límites
     price: 5
     period: mes
     highlighted: true
@@ -29,7 +29,7 @@ pricing_plans:
       - Generación de videos explicativos
       - Generación de podcasts de estudio
       - Prioridad en respuestas de IA
-      - Flipmatch sin límites (juegos educativos para repasar mientras juegas)
+      - Flipmatch sin límites (tarjetas interactivas para repasar mientras jugás)
     button:
       label: Obtener Premium
       link: "https://chat.ubotcr.com"

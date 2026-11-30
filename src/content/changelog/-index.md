@@ -4,10 +4,7 @@ meta_title: "Changelog"
 description: "Últimas actualizaciones de Ubot."
 draft: false
 page_header:
-  title: |
-    Novedades de
-    <br/>
-    <mark>Ubot</mark>
+  title: "Novedades de Ubot"
   subtitle: "Mejoras, nuevas funciones y correcciones recientes."
 
 changelog_list:

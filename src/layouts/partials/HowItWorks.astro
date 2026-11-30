@@ -13,30 +13,23 @@ const { title, subtitle, steps, enable } = data.frontmatter;
   enable && (
     <section id="how-it-works" class="px-4 py-16 md:py-24">
       <div class="container mx-auto max-w-6xl">
-        <SectionHeader title={title} subtitle={subtitle} />
+        <SectionHeader align="left" title={title} subtitle={subtitle} />
 
-        <div class="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {/* Horizontal connector — desktop only, sits behind the numbered nodes */}
-          <div
-            class="hidden lg:block absolute top-6 left-[12.5%] right-[12.5%] border-t border-border"
-            aria-hidden="true"
-          >
-          </div>
-
+        <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {steps.map((step: any, index: number) => (
-            <div class="relative flex flex-col items-center text-center">
-              <div class="flex h-12 w-12 items-center justify-center rounded-full border-4 border-body bg-secondary text-lg font-bold text-white">
-                {index + 1}
-              </div>
-              <h3 class="mt-5 text-lg font-semibold text-text-light">
+            <li class="border-t border-border pt-5">
+              <span class="text-xs font-semibold tabular-nums tracking-wider text-link">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 class="mt-3 text-lg font-semibold text-text-light">
                 {step.title}
               </h3>
               <p class="mt-2 text-sm leading-relaxed text-text">
                 {step.content}
               </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

@@ -28,7 +28,7 @@ const { compact = false } = Astro.props;
           class="flex flex-col rounded-xl border border-border bg-card p-6 shadow-sm md:p-8"
           aria-labelledby={`choice-${choice.id}`}
         >
-          <div class="flex flex-wrap items-center gap-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h3
               id={`choice-${choice.id}`}
               class="text-2xl font-bold text-text-light"
@@ -36,8 +36,8 @@ const { compact = false } = Astro.props;
               {choice.name}
             </h3>
             {index === 0 && (
-              <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-link">
-                Nuevo
+              <span class="text-xs font-semibold uppercase tracking-wider text-link">
+                Piloto nuevo
               </span>
             )}
           </div>

@@ -4,7 +4,7 @@ meta_title: "Acerca de Ubot: Estandarizadas y Admisión en Costa Rica"
 description: "Somos un equipo de estudiantes ticos que crea herramientas para Estandarizadas y Admisión: conocé el piloto de Matemáticas y nuestra preparación para UCR, UNA y TEC."
 draft: false
 page_header:
-  title: "Conocé a <mark>Ubot</mark>"
+  title: "Conocé a Ubot"
   subtitle: "Un equipo de estudiantes ticos creando herramientas para Estandarizadas y Admisión."
 who_we_are:
   title: Nuestra misión
