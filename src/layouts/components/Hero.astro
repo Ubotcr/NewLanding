@@ -15,9 +15,15 @@ interface Props {
   data: any;
   showUniversities?: boolean;
   choices?: boolean;
+  compact?: boolean;
 }
 
-const { data, showUniversities = true, choices = false } = Astro.props;
+const {
+  data,
+  showUniversities = true,
+  choices = false,
+  compact = false,
+} = Astro.props;
 const logos = [
   { src: logoUCR, alt: "Universidad de Costa Rica" },
   { src: logoUNA, alt: "Universidad Nacional de Costa Rica" },
@@ -32,7 +38,8 @@ const logoWidth = (meta: ImageMetadata) =>
 <section
   class:list={[
     "relative grid items-center gap-y-8 overflow-hidden px-4 pb-12 pt-14 md:pt-16",
-    !choices && "min-h-[calc(100svh-4rem)]",
+    !choices && !compact && "min-h-[calc(100svh-4rem)]",
+    compact && "border-b border-border",
   ]}
 >
   <HolidayAtmosphere />
@@ -109,7 +116,7 @@ const logoWidth = (meta: ImageMetadata) =>
     <div
       class:list={[
         "pointer-events-none relative mx-auto aspect-[456/512]",
-        choices
+        choices || compact
           ? "h-48 sm:h-56 lg:h-[300px] xl:h-[340px]"
           : "hidden h-56 opacity-40 min-[420px]:block lg:block lg:h-[52svh] lg:max-h-[520px] lg:min-h-[360px] lg:opacity-100",
       ]}
