@@ -2,12 +2,16 @@
 import Base from "@/layouts/Base.astro";
 import Hero from "@/components/Hero.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
+import ProductShelf from "@/partials/ProductShelf.astro";
+import LiveWarmup from "@/partials/LiveWarmup.astro";
 import MathOverview from "@/partials/MathOverview.astro";
 import PracticeStrip from "@/partials/PracticeStrip.astro";
 import FAQ from "@/partials/FAQ.astro";
+import Icon from "@/components/Icon.astro";
 import { admision, sharedFaq } from "@/config/preparation";
 import { getListPage } from "@/lib/contentParser";
 import { resolvePublicImage } from "@/lib/utils/image";
+import ubitBooks from "@/assets/ubit-books.webp";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 
@@ -15,16 +19,43 @@ const {
   frontmatter: { banner },
 } = await getListPage("homepage/-index.md");
 
-const admisionPreview = resolvePublicImage("/images/promo/admisionInicio.png");
+const admisionShowcase = [
+  {
+    title: "Diagnóstico y racha diaria",
+    description:
+      "Reconocé tus fortalezas y lo que podés mejorar desde el primer día.",
+    src: "/images/promo/admisionInicio.png",
+    alt: "Inicio de Ubot Admisión con racha diaria y simulacros",
+    caption: "Inicio de Ubot Admisión con racha diaria, diagnóstico y simulacros",
+  },
+  {
+    title: "Simulacros para UCR, UNA y TEC",
+    description:
+      "Practicá con preguntas de razonamiento bajo el formato real de cada prueba.",
+    src: "/images/promo/preguntaExamen.png",
+    alt: "Pregunta de simulacro en Ubot Admisión",
+    caption: "Simulacros y práctica de razonamiento cronometrada",
+  },
+  {
+    title: "Chat con IA, juegos y retos",
+    description:
+      "Alterná entre explicaciones guiadas, juegos de repaso e historial de progreso.",
+    src: "/images/promo/flipmatch.png",
+    alt: "Juego interactivo FlipMatch en Ubot Admisión",
+    caption: "Juegos y dinámicas para reforzar agilidad de razonamiento",
+  },
+];
 
-const featuredSlugs = new Set([
-  "como-prepararse-paa",
-  "razonamiento-matematico-paa",
-  "razonamiento-verbal-paa",
-  "pruebas-nacionales-estandarizadas-mep-guia",
-  "matematicas-estandarizadas-como-prepararse",
-  "cronograma-admision-ucr-una-tec-2026-2027",
-]);
+const guideCategory: Record<string, string> = {
+  "como-prepararse-paa": "PAA · UCR / UNA",
+  "razonamiento-matematico-paa": "Razonamiento matemático",
+  "razonamiento-verbal-paa": "Razonamiento verbal",
+  "pruebas-nacionales-estandarizadas-mep-guia": "Estandarizadas · MEP",
+  "matematicas-estandarizadas-como-prepararse": "Matemáticas · MEP",
+  "cronograma-admision-ucr-una-tec-2026-2027": "Fechas oficiales",
+};
+
+const featuredSlugs = new Set(Object.keys(guideCategory));
 const featuredGuides = (
   await getCollection(
     "blog",
@@ -40,9 +71,16 @@ const featuredGuides = (
 >
   <Hero data={banner} showUniversities={false} choices />
 
+  <ProductShelf filter="all" />
+
+  <LiveWarmup />
+
   <MathOverview />
 
-  <section class="border-y border-border bg-card px-4 py-12 md:py-20">
+  <section
+    class="border-y border-border bg-card px-4 py-12 md:py-20"
+    data-showcase-root
+  >
     <div class="container mx-auto max-w-5xl">
       <div class="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
         <div>
@@ -56,21 +94,28 @@ const featuredGuides = (
             Practicá a tu ritmo para UCR, UNA y TEC con diagnóstico, simulacros
             y ejercicios de razonamiento.
           </p>
-          <ul class="mt-6 space-y-2.5 text-sm text-text">
-            <li class="flex items-start gap-2.5">
-              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-link" aria-hidden="true"></span>
-              <span>Diagnóstico para reconocer tus fortalezas y lo que podés mejorar.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-link" aria-hidden="true"></span>
-              <span>Simulacros y práctica de razonamiento para UCR, UNA y TEC.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-link" aria-hidden="true"></span>
-              <span>Chat con IA, juegos e historial para seguir aprendiendo.</span>
-            </li>
+          <ul class="mt-6 space-y-2.5">
+            {
+              admisionShowcase.map((item, idx) => (
+                <li>
+                  <button
+                    type="button"
+                    data-showcase-trigger={idx}
+                    aria-pressed={idx === 0 ? "true" : "false"}
+                    class="w-full rounded-xl border border-transparent p-3.5 text-left transition-colors hover:border-border hover:bg-body aria-pressed:border-primary/40 aria-pressed:bg-body"
+                  >
+                    <span class="block text-base font-semibold text-text-light">
+                      {item.title}
+                    </span>
+                    <span class="mt-1 block text-sm leading-relaxed text-text">
+                      {item.description}
+                    </span>
+                  </button>
+                </li>
+              ))
+            }
           </ul>
-          <div class="mt-7 flex flex-wrap items-center gap-3">
+          <div class="mt-6 flex flex-wrap items-center gap-3">
             <a href={admision.page} class="btn btn-primary">Conocé Admisión</a>
             <a href="/admision/practica" class="btn btn-outline">
               Practicar sin cuenta
@@ -91,30 +136,45 @@ const featuredGuides = (
           </nav>
         </div>
 
-        <figure class="overflow-hidden rounded-xl border border-border bg-body shadow-md">
-          {admisionPreview ? (
-            <Image
-              src={admisionPreview}
-              alt="Inicio de Ubot Admisión con racha diaria y simulacros"
-              widths={[480, 960]}
-              sizes="(max-width: 1023px) 100vw, 560px"
-              loading="lazy"
-              decoding="async"
-              class="block h-auto w-full"
-            />
-          ) : (
-            <img
-              src="/images/promo/admisionInicio.png"
-              alt="Inicio de Ubot Admisión con racha diaria y simulacros"
-              loading="lazy"
-              decoding="async"
-              class="block h-auto w-full"
-            />
-          )}
-          <figcaption class="border-t border-border px-4 py-2.5 text-xs text-gray">
-            Inicio de Ubot Admisión con racha diaria, diagnóstico y simulacros
-          </figcaption>
-        </figure>
+        <div class="relative">
+          {
+            admisionShowcase.map((item, idx) => {
+              const imgMeta = resolvePublicImage(item.src);
+              return (
+                <figure
+                  class:list={[
+                    "overflow-hidden rounded-xl border border-border bg-body shadow-md",
+                    idx !== 0 && "hidden",
+                  ]}
+                  data-showcase-figure={idx}
+                >
+                  {imgMeta ? (
+                    <Image
+                      src={imgMeta}
+                      alt={item.alt}
+                      widths={[480, 960]}
+                      sizes="(max-width: 1023px) 100vw, 560px"
+                      loading="lazy"
+                      decoding="async"
+                      class="block h-auto w-full"
+                    />
+                  ) : (
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      loading="lazy"
+                      decoding="async"
+                      class="block h-auto w-full"
+                    />
+                  )}
+                  <figcaption class="border-t border-border px-4 py-2.5 text-xs text-gray">
+                    {item.caption}
+                  </figcaption>
+                </figure>
+              );
+            })
+          }
+        </div>
       </div>
     </div>
   </section>
@@ -126,25 +186,25 @@ const featuredGuides = (
         title="Qué evalúa cada prueba en Costa Rica"
         subtitle="Compará el enfoque de las principales evaluaciones de secundaria y admisión universitaria para organizar tu repaso."
       />
-      <div class="overflow-x-auto rounded-xl border border-border bg-card">
+      <div class="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
         <table class="w-full border-collapse text-left text-sm text-text">
           <thead>
-            <tr class="border-b border-border text-text-light">
-              <th class="px-4 py-3 font-semibold">Prueba</th>
-              <th class="px-4 py-3 font-semibold">Quién la aplica</th>
-              <th class="px-4 py-3 font-semibold">Qué evalúa</th>
-              <th class="px-4 py-3 font-semibold">Recurso en Ubot</th>
+            <tr class="border-b border-border bg-ink-raised text-text-light">
+              <th class="px-4 py-3.5 font-semibold">Prueba</th>
+              <th class="px-4 py-3.5 font-semibold">Quién la aplica</th>
+              <th class="px-4 py-3.5 font-semibold">Qué evalúa</th>
+              <th class="px-4 py-3.5 font-semibold">Recurso en Ubot</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-border">
             <tr>
-              <td class="px-4 py-3 font-semibold text-text-light">PAA</td>
-              <td class="px-4 py-3">UCR y UNA</td>
-              <td class="px-4 py-3">
+              <td class="px-4 py-3.5 font-semibold text-text-light">PAA</td>
+              <td class="px-4 py-3.5">UCR y UNA</td>
+              <td class="px-4 py-3.5">
                 Razonamiento verbal (lectura crítica, inferencias) y
                 razonamiento matemático (planteamiento, patrones y aritmética).
               </td>
-              <td class="px-4 py-3">
+              <td class="px-4 py-3.5">
                 <a class="text-link hover:underline" href="/blog/como-prepararse-paa">
                   Guía PAA
                 </a>
@@ -155,15 +215,15 @@ const featuredGuides = (
               </td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-semibold text-text-light">
+              <td class="px-4 py-3.5 font-semibold text-text-light">
                 Prueba de Admisión TEC
               </td>
-              <td class="px-4 py-3">Instituto Tecnológico de Costa Rica</td>
-              <td class="px-4 py-3">
+              <td class="px-4 py-3.5">Instituto Tecnológico de Costa Rica</td>
+              <td class="px-4 py-3.5">
                 Razonamiento lógico-matemático y comprensión verbal con
                 ponderación propia para el ingreso institucional.
               </td>
-              <td class="px-4 py-3">
+              <td class="px-4 py-3.5">
                 <a class="text-link hover:underline" href="/blog/como-entrar-universidad-publica-costa-rica">
                   Pasos UCR/UNA/TEC
                 </a>
@@ -174,16 +234,16 @@ const featuredGuides = (
               </td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-semibold text-text-light">
+              <td class="px-4 py-3.5 font-semibold text-text-light">
                 Pruebas Nacionales Estandarizadas
               </td>
-              <td class="px-4 py-3">MEP (DGEC)</td>
-              <td class="px-4 py-3">
+              <td class="px-4 py-3.5">MEP (DGEC)</td>
+              <td class="px-4 py-3.5">
                 Contenidos curriculares de secundaria en Matemáticas
                 (álgebra, funciones, geometría y estadística), Español,
                 Ciencias y Estudios Sociales.
               </td>
-              <td class="px-4 py-3">
+              <td class="px-4 py-3.5">
                 <a class="text-link hover:underline" href="/estandarizadas/matematicas">
                   Guías de Mate
                 </a>
@@ -201,32 +261,49 @@ const featuredGuides = (
 
   <section class="px-4 py-12 md:py-16">
     <div class="container mx-auto max-w-5xl">
-      <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div>
-          <h2
-            class="font-bold text-text-light"
-            style="font-size: clamp(1.75rem, 3.5vw, 2.25rem); text-wrap: balance;"
-          >
-            Guías de estudio gratuitas
-          </h2>
-          <p class="mt-3 max-w-2xl text-text" style="text-wrap: pretty;">
-            Lecturas prácticas sobre temarios, becas, calendario oficial y
-            técnicas para resolver ejercicios paso a paso.
-          </p>
+      <div class="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="flex items-center gap-5">
+          <Image
+            src={ubitBooks}
+            alt="Ubit sosteniendo libros de estudio"
+            widths={[120, 240]}
+            sizes="96px"
+            loading="lazy"
+            decoding="async"
+            class="hidden h-24 w-auto shrink-0 sm:block"
+          />
+          <div>
+            <h2
+              class="font-bold text-text-light"
+              style="font-size: clamp(1.75rem, 3.5vw, 2.25rem); text-wrap: balance;"
+            >
+              Guías de estudio gratuitas
+            </h2>
+            <p class="mt-2.5 max-w-2xl text-text" style="text-wrap: pretty;">
+              Lecturas prácticas sobre temarios, becas, calendario oficial y
+              técnicas para resolver ejercicios paso a paso.
+            </p>
+          </div>
         </div>
         <a
           href="/blog"
-          class="shrink-0 text-sm font-semibold text-link hover:underline"
+          class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-link hover:underline"
         >
-          Ver todas las guías →
+          <span>Ver todas las guías</span>
+          <Icon name="arrow_forward" class="text-base" />
         </a>
       </div>
-      <div class="grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {
           featuredGuides.map((post) => (
-            <article class="flex flex-col justify-between border-t border-border pt-5">
+            <article class="group flex flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md">
               <div>
-                <h3 class="text-lg font-semibold text-text-light">
+                {guideCategory[post.id] && (
+                  <span class="text-xs font-semibold uppercase tracking-wider text-gray">
+                    {guideCategory[post.id]}
+                  </span>
+                )}
+                <h3 class="mt-2 text-lg font-semibold text-text-light">
                   <a
                     href={`/blog/${post.id}`}
                     class="text-text-light hover:text-link hover:no-underline"
@@ -234,13 +311,19 @@ const featuredGuides = (
                     {post.data.title}
                   </a>
                 </h3>
-                <p class="mt-2 text-sm leading-relaxed text-text">{post.data.description}</p>
+                <p class="mt-2 text-sm leading-relaxed text-text">
+                  {post.data.description}
+                </p>
               </div>
               <a
                 href={`/blog/${post.id}`}
-                class="mt-4 inline-block text-sm font-semibold text-link hover:underline"
+                class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline"
               >
-                Leer guía →
+                <span>Leer guía</span>
+                <Icon
+                  name="arrow_forward"
+                  class="text-base transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
+                />
               </a>
             </article>
           ))
@@ -250,5 +333,5 @@ const featuredGuides = (
   </section>
 
   <FAQ data={sharedFaq} />
-  <PracticeStrip />
+  <PracticeStrip showMascot />
 </Base>

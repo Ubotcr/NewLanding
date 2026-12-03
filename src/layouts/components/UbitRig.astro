@@ -1,10 +1,13 @@
 ---
+import { defaultUbitHat } from "@/config/seasonal";
+import { resolveUbitHat, type UbitHatId } from "@/config/ubitHats";
+
 interface Props {
   class?: string;
   loading?: "eager" | "lazy";
   base?: string;
   pose?: "wave" | "rest";
-  hat?: boolean;
+  hat?: UbitHatId | boolean;
 }
 
 const {
@@ -12,13 +15,12 @@ const {
   loading = "eager",
   base = "/ubit-grad",
   pose = "wave",
-  hat = true,
+  hat,
 } = Astro.props;
 
 const waving = pose === "wave";
-const label = waving
-  ? "Ubit con birrete de graduación saludando"
-  : "Ubit con birrete de graduación";
+const resolvedHat = resolveUbitHat(hat, defaultUbitHat);
+const label = waving ? resolvedHat.ariaWave : resolvedHat.ariaRest;
 ---
 
 <div class:list={["ubit-rig", className]} role="img" aria-label={label}>
@@ -36,10 +38,74 @@ const label = waving
   <img class="layer-beak" src={`${base}/layers/beak.webp`} alt="" aria-hidden="true" loading={loading} draggable="false" />
   <img class="layer-eyes" src={`${base}/layers/eyes.webp`} alt="" aria-hidden="true" loading={loading} draggable="false" />
   <img class="layer-glasses" src={`${base}/layers/glasses.webp`} alt="" aria-hidden="true" loading={loading} draggable="false" />
-  {hat && (
-    <img class="layer-cap" src={`${base}/layers/cap.webp`} alt="" aria-hidden="true" loading={loading} draggable="false" />
+
+  {resolvedHat.kind === "raster-grad" && (
+    <>
+      <img class="layer-cap" src={`${base}/layers/cap.webp`} alt="" aria-hidden="true" loading={loading} draggable="false" />
+      <img class="layer-tassel" src={`${base}/layers/tassel.webp`} alt="" aria-hidden="true" loading={loading} draggable="false" />
+    </>
   )}
-  {hat && (
-    <img class="layer-tassel" src={`${base}/layers/tassel.webp`} alt="" aria-hidden="true" loading={loading} draggable="false" />
+
+  {resolvedHat.kind === "svg-christmas" && (
+    <svg
+      class="ubit-layer layer-christmas"
+      viewBox="0 0 456 512"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Bufanda cálida en el cuello, por debajo del pico y las gafas */}
+      <g class="layer-santa-scarf">
+        <path
+          d="M90 278 C132 296, 224 298, 270 276 C276 289, 274 302, 266 310 C216 326, 134 326, 86 308 C80 298, 82 286, 90 278 Z"
+          fill="#b91c1c"
+        />
+        <path
+          d="M92 293 C136 310, 222 311, 268 292 L266 301 C220 318, 136 318, 89 301 Z"
+          fill="#d6c873"
+        />
+        {/* Cola caída de la bufanda */}
+        <path
+          d="M126 306 L158 310 L146 376 C142 382, 122 380, 118 372 Z"
+          fill="#991b1b"
+        />
+        <path d="M121 350 L150 353 L148 362 L119 359 Z" fill="#d6c873" />
+      </g>
+
+      {/* Gorro navideño flat con sombreado 2 tonos acorde al estilo original */}
+      <g class="layer-santa-hat">
+        {/* Copa roja principal */}
+        <path
+          d="M100 144 C106 74, 152 34, 208 32 C258 30, 294 64, 310 124 C290 132, 276 124, 262 110 C252 100, 240 122, 258 142 Z"
+          fill="#b91c1c"
+        />
+        {/* Sombra derecha suave */}
+        <path
+          d="M208 32 C258 30, 294 64, 310 124 C292 130, 278 124, 266 112 C258 76, 234 46, 208 32 Z"
+          fill="#991b1b"
+        />
+        {/* Borde de felpa crema */}
+        <rect
+          x="84"
+          y="132"
+          width="198"
+          height="34"
+          rx="17"
+          fill="#f1f5f9"
+        />
+        <path
+          d="M96 157 C148 164, 218 164, 270 157 C266 163, 258 166, 248 166 L118 166 C106 166, 100 163, 96 157 Z"
+          fill="#cbd5e1"
+        />
+      </g>
+
+      {/* Pompón animado con ubit-sway */}
+      <g class="layer-santa-pompon">
+        <circle cx="312" cy="134" r="20" fill="#f1f5f9" />
+        <path
+          d="M326 122 A20 20 0 0 1 300 150 A18 18 0 0 0 326 122 Z"
+          fill="#cbd5e1"
+        />
+      </g>
+    </svg>
   )}
 </div>

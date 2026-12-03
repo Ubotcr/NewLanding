@@ -1,0 +1,74 @@
+---
+import { isChristmas } from "@/config/seasonal";
+
+const snowflakes = [
+  { left: "6%", size: 4, delay: "0s", duration: "13s", drift: "18px", opacity: 0.35 },
+  { left: "14%", size: 3, delay: "-4s", duration: "16s", drift: "-14px", opacity: 0.28 },
+  { left: "23%", size: 5, delay: "-9s", duration: "14s", drift: "22px", opacity: 0.3 },
+  { left: "31%", size: 3, delay: "-2s", duration: "18s", drift: "-18px", opacity: 0.25 },
+  { left: "40%", size: 4, delay: "-11s", duration: "15s", drift: "16px", opacity: 0.32 },
+  { left: "49%", size: 3, delay: "-6s", duration: "17s", drift: "-12px", opacity: 0.24 },
+  { left: "58%", size: 5, delay: "-1s", duration: "13.5s", drift: "20px", opacity: 0.3 },
+  { left: "67%", size: 3, delay: "-8s", duration: "16.5s", drift: "-16px", opacity: 0.26 },
+  { left: "76%", size: 4, delay: "-3s", duration: "14.5s", drift: "14px", opacity: 0.34 },
+  { left: "84%", size: 3, delay: "-10s", duration: "17.5s", drift: "-20px", opacity: 0.25 },
+  { left: "92%", size: 4, delay: "-5s", duration: "15s", drift: "12px", opacity: 0.3 },
+  { left: "19%", size: 2.5, delay: "-7s", duration: "19s", drift: "10px", opacity: 0.22 },
+  { left: "53%", size: 2.5, delay: "-12s", duration: "20s", drift: "-10px", opacity: 0.22 },
+  { left: "72%", size: 2.5, delay: "-14s", duration: "18.5s", drift: "12px", opacity: 0.24 },
+  { left: "88%", size: 2.5, delay: "-3.5s", duration: "19.5s", drift: "-12px", opacity: 0.22 },
+];
+
+const bulbs = [
+  { cx: 80, cy: 20, color: "#f8fafc" },
+  { cx: 210, cy: 30, color: "#d6c873" },
+  { cx: 345, cy: 22, color: "#60a5fa" },
+  { cx: 485, cy: 32, color: "#f8fafc" },
+  { cx: 625, cy: 22, color: "#d6c873" },
+  { cx: 765, cy: 32, color: "#60a5fa" },
+  { cx: 905, cy: 22, color: "#f8fafc" },
+  { cx: 1045, cy: 30, color: "#d6c873" },
+  { cx: 1180, cy: 20, color: "#60a5fa" },
+];
+---
+
+{
+  isChristmas && (
+    <>
+      {/* Hilo minimalista de luces navideñas en el borde superior del Hero */}
+      <svg
+        class="pointer-events-none absolute inset-x-0 top-0 z-0 h-11 w-full opacity-75"
+        viewBox="0 0 1260 44"
+        preserveAspectRatio="xMidYMin slice"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 10 Q145 36 280 18 T560 18 T840 18 T1120 18 Q1190 26 1260 10"
+          stroke="currentColor"
+          class="text-border"
+          stroke-width="1.25"
+        />
+        {bulbs.map((bulb) => (
+          <g>
+            <circle cx={bulb.cx} cy={bulb.cy} r="7" fill={bulb.color} opacity="0.14" />
+            <circle cx={bulb.cx} cy={bulb.cy} r="2.75" fill={bulb.color} opacity="0.85" />
+          </g>
+        ))}
+      </svg>
+
+      {/* Nieve ambiental sutil (solo activa bajo prefers-reduced-motion: no-preference) */}
+      <div
+        class="holiday-snow pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        {snowflakes.map((flake) => (
+          <span
+            class="holiday-flake"
+            style={`left:${flake.left};width:${flake.size}px;height:${flake.size}px;opacity:${flake.opacity};--flake-delay:${flake.delay};--flake-duration:${flake.duration};--flake-drift:${flake.drift};`}
+          />
+        ))}
+      </div>
+    </>
+  )
+}

@@ -22,13 +22,19 @@
     aspect-ratio: 456 / 512;
 }
 
-.ubit-rig img {
+.ubit-rig img,
+.ubit-rig svg.ubit-layer {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
     pointer-events: none;
+}
+
+.ubit-rig .layer-santa-pompon {
+    transform-origin: 68% 24%;
+    animation: ubit-sway 5s ease-in-out infinite;
 }
 
 .ubit-rig .layer-wing-left {
@@ -57,7 +63,8 @@
 }
 
 .ubit-rig.is-paused,
-.ubit-rig.is-paused img {
+.ubit-rig.is-paused img,
+.ubit-rig.is-paused .layer-santa-pompon {
     animation-play-state: paused;
 }
 
@@ -93,7 +100,8 @@
 
 @media (prefers-reduced-motion: reduce) {
     .ubit-rig,
-    .ubit-rig img {
+    .ubit-rig img,
+    .ubit-rig .layer-santa-pompon {
         animation: none;
     }
 }

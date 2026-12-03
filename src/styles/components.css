@@ -29,3 +29,68 @@
 .icon-box {
   @apply flex items-center justify-center rounded-xl bg-primary/10 text-primary;
 }
+
+/* Horizontal product shelf (scroll-snap, peek-a-boo, zero page overflow) */
+.shelf-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+}
+
+.shelf-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shelf-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.shelf-slide {
+  flex: 0 0 min(84vw, 350px);
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .shelf-slide {
+    flex: 0 0 390px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .shelf-slide {
+    flex: 0 0 420px;
+  }
+}
+
+/* Subtle CSS-only holiday snowfall (opt-in under no-preference) */
+.holiday-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background-color: #f8fafc;
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-flake {
+    display: block;
+    animation: holiday-fall var(--flake-duration, 15s) linear var(--flake-delay, 0s) infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes holiday-fall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 16px), 760px, 0);
+  }
+}
