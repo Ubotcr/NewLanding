@@ -23,13 +23,20 @@ const server = http.createServer((req,res) => {
 server.listen(0,'127.0.0.1'); await once(server,'listening');
 const base = `http://127.0.0.1:${server.address().port}`;
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),'ubot-seo-chrome-'));
-const proc=spawn(process.env.CHROME_BIN || '/usr/bin/google-chrome',['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'],{stdio:'ignore'});
+const chromeBin = process.env.CHROME_BIN || '/usr/bin/google-chrome';
+const proc=spawn(chromeBin,['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--disable-background-networking','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'],{stdio:['ignore','ignore','pipe']});
+let chromeStderr = '';
+proc.stderr?.on('data', chunk => { if (chromeStderr.length < 4000) chromeStderr += chunk.toString(); });
 const browserExited = new Promise(resolve => { proc.once('exit', resolve); proc.once('error', resolve); });
 const hasExited = () => proc.exitCode !== null || proc.signalCode !== null;
 let socket;
 try {
-  for(let i=0;i<100 && !fs.existsSync(path.join(profile,'DevToolsActivePort'));i++) await new Promise(r=>setTimeout(r,100));
-  const port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];
+  const portFile = path.join(profile,'DevToolsActivePort');
+  for(let i=0;i<300 && !fs.existsSync(portFile) && !hasExited();i++) await new Promise(r=>setTimeout(r,100));
+  if (!fs.existsSync(portFile)) {
+    throw new Error(`Chrome (${chromeBin}) did not create DevToolsActivePort (exit=${proc.exitCode}, signal=${proc.signalCode}). stderr: ${chromeStderr.trim()}`);
+  }
+  const port=fs.readFileSync(portFile,'utf8').split('\n')[0];
   const target=await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`,{method:'PUT'})).json();
   socket=new WebSocket(target.webSocketDebuggerUrl); await once(socket,'open');
   let next=0; const pending=new Map();
