@@ -1,9 +1,25 @@
 ---
 import { preparation } from "@/config/preparation";
+import { resolvePublicImage } from "@/lib/utils/image";
+import { Image } from "astro:assets";
+
 interface Props {
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
+
+const previews: Record<string, { src: string; alt: string; scope: string }> = {
+  estandarizadas: {
+    src: "/images/promo/estandarizadasInicio.png",
+    alt: "Vista de inicio del piloto de Matemáticas para Estandarizadas",
+    scope: "MEP · Secundaria académica diurna",
+  },
+  admision: {
+    src: "/images/promo/admisionInicio.png",
+    alt: "Vista de inicio de Ubot Admisión con racha diaria y simulacros",
+    scope: "UCR · UNA · TEC",
+  },
+};
 ---
 
 {
@@ -23,41 +39,79 @@ const { compact = false } = Astro.props;
     </div>
   ) : (
     <div class="grid gap-6 md:grid-cols-2">
-      {preparation.choices.map((choice, index) => (
-        <article
-          class="flex flex-col rounded-xl border border-border bg-card p-6 shadow-sm md:p-8"
-          aria-labelledby={`choice-${choice.id}`}
-        >
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h3
-              id={`choice-${choice.id}`}
-              class="text-2xl font-bold text-text-light"
-            >
-              {choice.name}
-            </h3>
-            {index === 0 && (
-              <span class="text-xs font-semibold uppercase tracking-wider text-link">
-                Piloto nuevo
-              </span>
+      {preparation.choices.map((choice, index) => {
+        const preview = previews[choice.id];
+        const previewMeta = preview ? resolvePublicImage(preview.src) : undefined;
+        return (
+          <article
+            class="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
+            aria-labelledby={`choice-${choice.id}`}
+          >
+            {preview && (
+              <div class="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-body">
+                {previewMeta ? (
+                  <Image
+                    src={previewMeta}
+                    alt={preview.alt}
+                    widths={[480, 800]}
+                    sizes="(max-width: 767px) 100vw, 540px"
+                    loading="eager"
+                    decoding="async"
+                    class="block h-full w-full object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <img
+                    src={preview.src}
+                    alt={preview.alt}
+                    loading="eager"
+                    decoding="async"
+                    class="block h-full w-full object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+                  />
+                )}
+              </div>
             )}
-          </div>
-          <p class="mt-4 text-text">{choice.description}</p>
-          <div class="mt-auto flex flex-wrap items-center gap-5 pt-6">
-            <a
-              class:list={["btn", index === 0 ? "btn-primary" : "btn-outline"]}
-              href={choice.app}
-            >
-              {choice.entryLabel}
-            </a>
-            <a
-              href={choice.page}
-              class="text-sm font-semibold text-link hover:underline"
-            >
-              Conocer más<span class="sr-only"> sobre {choice.name}</span>
-            </a>
-          </div>
-        </article>
-      ))}
+            <div class="flex flex-1 flex-col p-6 md:p-7">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3
+                  id={`choice-${choice.id}`}
+                  class="text-2xl font-bold text-text-light"
+                >
+                  {choice.name}
+                </h3>
+                {index === 0 ? (
+                  <span class="text-xs font-semibold uppercase tracking-wider text-link">
+                    Piloto nuevo
+                  </span>
+                ) : (
+                  preview && (
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray">
+                      {preview.scope}
+                    </span>
+                  )
+                )}
+              </div>
+              {index === 0 && preview && (
+                <p class="mt-1 text-xs font-medium text-gray">{preview.scope}</p>
+              )}
+              <p class="mt-3 text-text">{choice.description}</p>
+              <div class="mt-auto flex flex-wrap items-center gap-5 pt-6">
+                <a
+                  class:list={["btn", index === 0 ? "btn-primary" : "btn-outline"]}
+                  href={choice.app}
+                >
+                  {choice.entryLabel}
+                </a>
+                <a
+                  href={choice.page}
+                  class="text-sm font-semibold text-link hover:underline"
+                >
+                  Conocer más<span class="sr-only"> sobre {choice.name}</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </div>
   )
 }

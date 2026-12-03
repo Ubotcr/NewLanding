@@ -3,6 +3,8 @@ import { markdownify } from "@/lib/utils/textConverter";
 import Icon from "@/components/Icon.astro";
 import PreparationChoices from "@/components/PreparationChoices.astro";
 import UbitRig from "@/components/UbitRig.astro";
+import HolidayAtmosphere from "@/components/HolidayAtmosphere.astro";
+import { seasonalGreeting } from "@/config/seasonal";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
@@ -30,12 +32,14 @@ const logoWidth = (meta: ImageMetadata) =>
 
 <section
   class:list={[
-    "relative grid items-center gap-y-8 overflow-hidden px-4 py-12",
+    "relative grid items-center gap-y-8 overflow-hidden px-4 pb-12 pt-20 md:pt-16",
     !choices && "min-h-[calc(100svh-4rem)]",
   ]}
 >
+  <HolidayAtmosphere />
+
   <div
-    class="container relative z-10 mx-auto grid w-full max-w-6xl items-center gap-8 self-center lg:grid-cols-[1.05fr_0.95fr] lg:gap-6"
+    class="container relative z-10 mx-auto grid w-full max-w-6xl items-center gap-8 self-center lg:grid-cols-[1.1fr_0.9fr] lg:gap-8"
   >
     <div class="text-center lg:text-left">
       {
@@ -77,6 +81,15 @@ const logoWidth = (meta: ImageMetadata) =>
       </p>
 
       {
+        choices && seasonalGreeting && (
+          <p class="mx-auto mt-4 inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm text-text lg:mx-0">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span>{seasonalGreeting}</span>
+          </p>
+        )
+      }
+
+      {
         !choices && (
           <div class="mt-7 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
             {data.button_primary?.enable && (
@@ -105,12 +118,14 @@ const logoWidth = (meta: ImageMetadata) =>
 
     <div
       class:list={[
-        "pointer-events-none absolute -right-6 top-6 hidden aspect-[456/512] h-56 opacity-40 min-[420px]:block [mask-image:linear-gradient(to_left,black_60%,transparent)] lg:static lg:mx-auto lg:block lg:opacity-100 lg:[mask-image:none]",
-        choices ? "lg:h-64" : "lg:h-[52svh] lg:max-h-[520px] lg:min-h-[360px]",
+        "pointer-events-none relative mx-auto aspect-[456/512]",
+        choices
+          ? "h-48 sm:h-56 lg:h-[300px] xl:h-[340px]"
+          : "hidden h-56 opacity-40 min-[420px]:block lg:block lg:h-[52svh] lg:max-h-[520px] lg:min-h-[360px] lg:opacity-100",
       ]}
     >
       <div
-        class="absolute left-1/2 top-1/2 hidden h-4/5 w-4/5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-[100px] lg:block"
+        class="absolute left-1/2 top-1/2 h-4/5 w-4/5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-[90px]"
         aria-hidden="true"
       >
       </div>
@@ -133,6 +148,33 @@ const logoWidth = (meta: ImageMetadata) =>
           ¿Para qué te estás preparando?
         </h2>
         <PreparationChoices />
+
+        <div class="mt-8 flex flex-col items-center justify-between gap-4 rounded-xl border border-border bg-card px-5 py-4 sm:flex-row">
+          <div class="text-center sm:text-left">
+            <p class="text-sm font-semibold text-text-light">
+              Preparación pensada para estudiantes en Costa Rica
+            </p>
+            <p class="mt-0.5 text-xs text-gray">
+              Pruebas Nacionales Estandarizadas (MEP) y pruebas de admisión UCR, UNA y TEC.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            {logos.map((logo) => (
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-light p-2 shadow-sm"
+                title={logo.alt}
+              >
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={logoWidth(logo.src)}
+                  class="h-full w-full object-contain"
+                  loading="eager"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     )
   }

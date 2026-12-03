@@ -1,0 +1,297 @@
+---
+import Icon from "@/components/Icon.astro";
+import { getScreenshots, type ProductKey } from "@/config/screenshots";
+import { resolvePublicImage } from "@/lib/utils/image";
+import { Image } from "astro:assets";
+
+interface Props {
+  filter?: "all" | ProductKey;
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  surface?: "ink" | "card";
+}
+
+const {
+  filter = "all",
+  id,
+  title = "Así se practica en Ubot",
+  subtitle = "Capturas reales de las pantallas de práctica, tutoría, simulacros y seguimiento.",
+  surface = "ink",
+} = Astro.props;
+
+const items = getScreenshots(filter);
+const showProductTag = filter === "all";
+---
+
+<section
+  id={id}
+  class:list={[
+    "px-4 py-12 md:py-20",
+    surface === "card" && "border-y border-border bg-card",
+  ]}
+  aria-roledescription="carousel"
+  aria-label={title}
+  data-shelf-root
+>
+  <div class="container mx-auto max-w-6xl">
+    <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div class="max-w-2xl">
+        <h2
+          class="font-bold text-text-light"
+          style="font-size: clamp(1.75rem, 3.5vw, 2.25rem); text-wrap: balance;"
+        >
+          {title}
+        </h2>
+        <p class="mt-2.5 text-text" style="text-wrap: pretty;">
+          {subtitle}
+        </p>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-card text-text-light transition-colors hover:border-primary/40 hover:bg-ink-raised disabled:cursor-not-allowed disabled:opacity-40"
+          style="touch-action: manipulation;"
+          data-shelf-prev
+          aria-label="Pantalla anterior"
+        >
+          <Icon name="chevron_left" class="text-xl" />
+        </button>
+        <button
+          type="button"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-card text-text-light transition-colors hover:border-primary/40 hover:bg-ink-raised disabled:cursor-not-allowed disabled:opacity-40"
+          style="touch-action: manipulation;"
+          data-shelf-next
+          aria-label="Siguiente pantalla"
+        >
+          <Icon name="chevron_right" class="text-xl" />
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="shelf-track"
+      tabindex="0"
+      role="group"
+      aria-label="Capturas de la aplicación"
+      data-shelf-track
+    >
+      {
+        items.map((item, index) => {
+          const imgMeta = resolvePublicImage(item.src);
+          return (
+            <article
+              class="shelf-slide group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} de ${items.length}: ${item.title}`}
+              data-shelf-slide
+              data-index={index}
+            >
+              <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-body">
+                {imgMeta ? (
+                  <Image
+                    src={imgMeta}
+                    alt={`${item.title} — ${item.caption}`}
+                    widths={[420, 840]}
+                    sizes="(max-width: 767px) 84vw, 420px"
+                    loading="lazy"
+                    decoding="async"
+                    class="block h-full w-full object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <img
+                    src={item.src}
+                    alt={`${item.title} — ${item.caption}`}
+                    loading="lazy"
+                    decoding="async"
+                    class="block h-full w-full object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+                  />
+                )}
+              </div>
+              <div class="flex flex-1 flex-col p-5">
+                {showProductTag && (
+                  <span class="text-xs font-semibold uppercase tracking-wider text-gray">
+                    {item.productLabel}
+                  </span>
+                )}
+                <h3 class="mt-1 text-lg font-semibold text-text-light">
+                  {item.title}
+                </h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-text">
+                  {item.caption}
+                </p>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" data-shelf-status></p>
+
+    <nav
+      class="mt-5 flex items-center justify-center gap-1"
+      aria-label="Elegir captura"
+    >
+      {
+        items.map((item, index) => (
+          <button
+            type="button"
+            class="group inline-flex h-8 min-w-[28px] items-center justify-center px-1"
+            style="touch-action: manipulation;"
+            data-shelf-dot
+            data-index={index}
+            aria-label={`Ir a captura ${index + 1}: ${item.title}`}
+            aria-current={index === 0 ? "true" : undefined}
+          >
+            <span class="shelf-dot-pill block h-2 w-2 rounded-full bg-border transition-all duration-200 group-aria-[current=true]:w-6 group-aria-[current=true]:bg-primary" />
+          </button>
+        ))
+      }
+    </nav>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll("[data-shelf-root]");
+    roots.forEach((root) => {
+      if (root.dataset.bound === "true") return;
+      root.dataset.bound = "true";
+
+      const track = root.querySelector("[data-shelf-track]");
+      const prevBtn = root.querySelector("[data-shelf-prev]");
+      const nextBtn = root.querySelector("[data-shelf-next]");
+      const status = root.querySelector("[data-shelf-status]");
+      const slides = Array.from(root.querySelectorAll("[data-shelf-slide]"));
+      const dots = Array.from(root.querySelectorAll("[data-shelf-dot]"));
+      if (!track || slides.length === 0) return;
+
+      let currentIndex = 0;
+      let settledIndex = 0;
+      let pendingTarget = null;
+      let rafId = 0;
+      let fallbackTimer = 0;
+
+      const nearestIndex = () => {
+        const trackLeft = track.scrollLeft;
+        let best = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < slides.length; i++) {
+          const dist = Math.abs(slides[i].offsetLeft - trackLeft);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        }
+        return best;
+      };
+
+      const syncDots = (index) => {
+        dots.forEach((dot, i) => {
+          if (i === index) {
+            dot.setAttribute("aria-current", "true");
+          } else {
+            dot.removeAttribute("aria-current");
+          }
+        });
+      };
+
+      const syncButtons = (index) => {
+        const atStart = index <= 0;
+        const atEnd = index >= slides.length - 1;
+        const prevWasFocused = document.activeElement === prevBtn;
+        const nextWasFocused = document.activeElement === nextBtn;
+
+        if (prevBtn) prevBtn.disabled = atStart;
+        if (nextBtn) nextBtn.disabled = atEnd;
+
+        if (atStart && prevWasFocused && nextBtn && !nextBtn.disabled) {
+          nextBtn.focus();
+        } else if (atEnd && nextWasFocused && prevBtn && !prevBtn.disabled) {
+          prevBtn.focus();
+        }
+      };
+
+      const scrollToIndex = (index) => {
+        const clamped = Math.max(0, Math.min(slides.length - 1, index));
+        pendingTarget = clamped;
+        currentIndex = clamped;
+        syncDots(clamped);
+        syncButtons(clamped);
+        const targetLeft = slides[clamped].offsetLeft;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        track.scrollTo({
+          left: targetLeft,
+          behavior: reduced ? "auto" : "smooth",
+        });
+      };
+
+      const handleSettled = () => {
+        const idx = pendingTarget !== null ? pendingTarget : nearestIndex();
+        pendingTarget = null;
+        currentIndex = idx;
+        syncDots(idx);
+        syncButtons(idx);
+        if (idx !== settledIndex && status) {
+          settledIndex = idx;
+          status.textContent = `Captura ${idx + 1} de ${slides.length}`;
+        }
+      };
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          const base = pendingTarget !== null ? pendingTarget : currentIndex;
+          scrollToIndex(base - 1);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          const base = pendingTarget !== null ? pendingTarget : currentIndex;
+          scrollToIndex(base + 1);
+        });
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const idx = Number(dot.dataset.index || 0);
+          scrollToIndex(idx);
+        });
+      });
+
+      const supportsScrollEnd = "onscrollend" in window;
+
+      track.addEventListener(
+        "scroll",
+        () => {
+          if (pendingTarget === null && !rafId) {
+            rafId = requestAnimationFrame(() => {
+              rafId = 0;
+              const idx = nearestIndex();
+              if (idx !== currentIndex) {
+                currentIndex = idx;
+                syncDots(idx);
+              }
+            });
+          }
+          if (!supportsScrollEnd) {
+            clearTimeout(fallbackTimer);
+            fallbackTimer = setTimeout(handleSettled, 140);
+          }
+        },
+        { passive: true },
+      );
+
+      if (supportsScrollEnd) {
+        track.addEventListener("scrollend", handleSettled, { passive: true });
+      }
+
+      // Estado inicial sin anunciar en la región live
+      syncDots(0);
+      syncButtons(0);
+    });
+  })();
+</script>

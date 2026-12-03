@@ -3,6 +3,7 @@ import PageHeader from "@/partials/PageHeader.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import Base from "@/layouts/Base.astro";
 import MathOverview from "@/partials/MathOverview.astro";
+import ProductShelf from "@/partials/ProductShelf.astro";
 import PreparationClosing from "@/partials/PreparationClosing.astro";
 import PracticeStrip from "@/partials/PracticeStrip.astro";
 import FAQ from "@/partials/FAQ.astro";
@@ -80,6 +81,11 @@ import { estandarizadas, mathFaq } from "@/config/preparation";
     </ul>
   </section>
   <MathOverview detailed />
+  <ProductShelf
+    filter="estandarizadas"
+    title="Así se ve Estandarizadas por dentro"
+    subtitle="Capturas reales del inicio, la práctica por tema y el tutor de Matemáticas."
+  />
   <section id="como-empezar" class="bg-card px-4 py-12 md:py-20">
     <div class="container mx-auto max-w-3xl">
       <SectionHeader

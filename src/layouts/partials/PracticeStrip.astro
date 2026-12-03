@@ -1,11 +1,13 @@
 ---
 import Icon from "@/components/Icon.astro";
+import UbitRig from "@/components/UbitRig.astro";
 
 interface Props {
   highlight?: "admision" | "estandarizadas";
+  showMascot?: boolean;
 }
 
-const { highlight } = Astro.props;
+const { highlight, showMascot = false } = Astro.props;
 
 const links = [
   {
@@ -29,18 +31,27 @@ const orderedLinks =
   aria-labelledby="practice-strip-title"
 >
   <div
-    class="container mx-auto flex max-w-4xl flex-col items-start justify-between gap-6 md:flex-row md:items-center"
+    class="container mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 md:flex-row md:items-center"
   >
-    <div class="max-w-xl">
-      <h2
-        id="practice-strip-title"
-        class="text-xl font-semibold text-text-light md:text-2xl"
-      >
-        Practicá sin cuenta
-      </h2>
-      <p class="mt-1.5 text-sm leading-relaxed text-text md:text-base">
-        Resolvé ejercicios originales y consultá sus explicaciones antes de registrarte.
-      </p>
+    <div class="flex items-center gap-4">
+      {
+        showMascot && (
+          <div class="hidden h-20 w-[72px] shrink-0 sm:block" aria-hidden="true">
+            <UbitRig pose="rest" loading="lazy" />
+          </div>
+        )
+      }
+      <div class="max-w-xl">
+        <h2
+          id="practice-strip-title"
+          class="text-xl font-semibold text-text-light md:text-2xl"
+        >
+          Practicá sin cuenta
+        </h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-text md:text-base">
+          Resolvé ejercicios originales y consultá sus explicaciones antes de registrarte.
+        </p>
+      </div>
     </div>
 
     <div class="flex flex-wrap gap-3">

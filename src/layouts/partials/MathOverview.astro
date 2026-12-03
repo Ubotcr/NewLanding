@@ -3,14 +3,37 @@ import { Image } from "astro:assets";
 import { resolvePublicImage } from "@/lib/utils/image";
 import SectionHeader from "@/components/SectionHeader.astro";
 import { estandarizadas, mathFeatures } from "@/config/preparation";
+
 interface Props {
   detailed?: boolean;
 }
 const { detailed = false } = Astro.props;
-const previewImg = resolvePublicImage("/images/promo/estandarizadasPractica.png");
+
+const featureMedia = [
+  {
+    src: "/images/promo/estandarizadasPractica.png",
+    alt: "Pantalla de práctica por tema en Ubot Estandarizadas",
+    caption: "Práctica por tema en Ubot Estandarizadas",
+  },
+  {
+    src: "/images/promo/estandarizadasTutor.png",
+    alt: "Tutor de Matemáticas en Ubot Estandarizadas",
+    caption: "Tutor de Matemáticas resolviendo una duda paso a paso",
+  },
+  {
+    src: "/images/promo/estandarizadasInicio.png",
+    alt: "Inicio de Ubot Estandarizadas con examen diario y catálogo",
+    caption: "Inicio del piloto con examen diario y actividades habilitadas",
+  },
+  {
+    src: "/images/promo/estandarizadasInicio.png",
+    alt: "Materiales y resultados en Ubot Estandarizadas",
+    caption: "Acceso a materiales de repaso y resultados según disponibilidad",
+  },
+];
 ---
 
-<section class="px-4 py-12 md:py-20">
+<section class="px-4 py-12 md:py-20" data-showcase-root>
   <div class="container mx-auto max-w-5xl">
     <SectionHeader
       align="left"
@@ -18,61 +41,114 @@ const previewImg = resolvePublicImage("/images/promo/estandarizadasPractica.png"
       subtitle="Un piloto para secundaria académica diurna, con práctica y apoyo para repasar lo que aprendés en clase."
     />
     <div class="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
-      <figure class="overflow-hidden rounded-xl border border-border bg-card shadow-md">
-        {previewImg ? (
-          <Image
-            src={previewImg}
-            alt="Pantalla de práctica por tema en Ubot Estandarizadas"
-            widths={[480, 960]}
-            sizes="(max-width: 1023px) 100vw, 560px"
-            loading="lazy"
-            decoding="async"
-            class="block h-auto w-full"
-          />
-        ) : (
-          <img
-            src="/images/promo/estandarizadasPractica.png"
-            alt="Pantalla de práctica por tema en Ubot Estandarizadas"
-            loading="lazy"
-            decoding="async"
-            class="block h-auto w-full"
-          />
-        )}
-        <figcaption class="border-t border-border px-4 py-2.5 text-xs text-gray">
-          Práctica por tema en Ubot Estandarizadas
-        </figcaption>
-      </figure>
+      <div class="relative">
+        {
+          featureMedia.map((media, idx) => {
+            const imgMeta = resolvePublicImage(media.src);
+            return (
+              <figure
+                class:list={[
+                  "overflow-hidden rounded-xl border border-border bg-card shadow-md",
+                  idx !== 0 && "hidden",
+                ]}
+                data-showcase-figure={idx}
+              >
+                {imgMeta ? (
+                  <Image
+                    src={imgMeta}
+                    alt={media.alt}
+                    widths={[480, 960]}
+                    sizes="(max-width: 1023px) 100vw, 560px"
+                    loading="lazy"
+                    decoding="async"
+                    class="block h-auto w-full"
+                  />
+                ) : (
+                  <img
+                    src={media.src}
+                    alt={media.alt}
+                    loading="lazy"
+                    decoding="async"
+                    class="block h-auto w-full"
+                  />
+                )}
+                <figcaption class="border-t border-border px-4 py-2.5 text-xs text-gray">
+                  {media.caption}
+                </figcaption>
+              </figure>
+            );
+          })
+        }
+      </div>
       <div>
-        <ul class="space-y-5">
+        <ul class="space-y-3">
           {
-            mathFeatures.map((feature) => (
+            mathFeatures.map((feature, idx) => (
               <li>
-                <>
-                  <h3 class="text-base font-semibold text-text-light">
+                <button
+                  type="button"
+                  data-showcase-trigger={idx}
+                  aria-pressed={idx === 0 ? "true" : "false"}
+                  class="w-full rounded-xl border border-transparent p-3.5 text-left transition-colors hover:border-border hover:bg-card aria-pressed:border-primary/40 aria-pressed:bg-card"
+                >
+                  <span class="block text-base font-semibold text-text-light">
                     {feature.title}
-                  </h3>
-                  <p class="mt-1 text-sm leading-relaxed text-text">
+                  </span>
+                  <span class="mt-1 block text-sm leading-relaxed text-text">
                     {feature.description}
-                  </p>
-                </>
+                  </span>
+                </button>
               </li>
             ))
           }
         </ul>
-        <p class="mt-6 text-xs text-gray">
+        <p class="mt-5 px-3.5 text-xs text-gray">
           Las actividades, preguntas y materiales dependen del catálogo
           disponible.
         </p>
-        <a
-          class="btn btn-primary mt-5"
-          href={detailed ? estandarizadas.app : estandarizadas.page}
-          >{
-            detailed
-              ? estandarizadas.entryLabel
-              : "Conocé el piloto de Matemáticas"
-          }</a
-        >
+        <div class="mt-5 px-3.5">
+          <a
+            class="btn btn-primary"
+            href={detailed ? estandarizadas.app : estandarizadas.page}
+            >{
+              detailed
+                ? estandarizadas.entryLabel
+                : "Conocé el piloto de Matemáticas"
+            }</a
+          >
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll("[data-showcase-root]");
+    roots.forEach((root) => {
+      if (root.dataset.bound === "true") return;
+      root.dataset.bound = "true";
+
+      const triggers = Array.from(root.querySelectorAll("[data-showcase-trigger]"));
+      const figures = Array.from(root.querySelectorAll("[data-showcase-figure]"));
+      if (triggers.length === 0 || figures.length === 0) return;
+
+      const activate = (targetIdx) => {
+        triggers.forEach((btn) => {
+          const active = Number(btn.dataset.showcaseTrigger) === targetIdx;
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        figures.forEach((fig) => {
+          const active = Number(fig.dataset.showcaseFigure) === targetIdx;
+          fig.classList.toggle("hidden", !active);
+        });
+      };
+
+      triggers.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activate(Number(btn.dataset.showcaseTrigger));
+        });
+      });
+    });
+  })();
+</script>

@@ -6,7 +6,7 @@ import PracticeStrip from "@/partials/PracticeStrip.astro";
 import DiagnosticExam from "@/partials/DiagnosticExam.astro";
 import EssentialFeatures from "@/partials/EssentialFeatures.astro";
 import FAQ from "@/partials/FAQ.astro";
-import Gallery from "@/partials/Gallery.astro";
+import ProductShelf from "@/partials/ProductShelf.astro";
 import HowItWorks from "@/partials/HowItWorks.astro";
 import Pricing from "@/partials/Pricing.astro";
 import WhyChooseUs from "@/partials/WhyChooseUs.astro";
@@ -166,7 +166,12 @@ const examsSchema = {
   <DiagnosticExam data={diagnostic} />
   <DiagnosticExam data={specialExam} id="examen-especial" compact />
   <EssentialFeatures data={features} />
-  <Gallery data={gallery} />
+  <ProductShelf
+    filter="admision"
+    id="gallery"
+    title={gallery.frontmatter.title}
+    subtitle={gallery.frontmatter.subtitle}
+  />
   <WhyChooseUs data={why} />
   <HowItWorks data={how} />
   <Pricing data={pricing} />
