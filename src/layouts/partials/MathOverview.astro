@@ -122,33 +122,34 @@ const featureMedia = [
   </div>
 </section>
 
-<script is:inline>
-  (() => {
-    const roots = document.querySelectorAll("[data-showcase-root]");
-    roots.forEach((root) => {
-      if (root.dataset.bound === "true") return;
-      root.dataset.bound = "true";
+<script>
+  document.querySelectorAll<HTMLElement>("[data-showcase-root]").forEach((root) => {
+    if (root.dataset.bound === "true") return;
+    root.dataset.bound = "true";
 
-      const triggers = Array.from(root.querySelectorAll("[data-showcase-trigger]"));
-      const figures = Array.from(root.querySelectorAll("[data-showcase-figure]"));
-      if (triggers.length === 0 || figures.length === 0) return;
+    const triggers = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-showcase-trigger]"),
+    );
+    const figures = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-showcase-figure]"),
+    );
+    if (triggers.length === 0 || figures.length === 0) return;
 
-      const activate = (targetIdx) => {
-        triggers.forEach((btn) => {
-          const active = Number(btn.dataset.showcaseTrigger) === targetIdx;
-          btn.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-        figures.forEach((fig) => {
-          const active = Number(fig.dataset.showcaseFigure) === targetIdx;
-          fig.classList.toggle("hidden", !active);
-        });
-      };
-
+    const activate = (targetIdx: number) => {
       triggers.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activate(Number(btn.dataset.showcaseTrigger));
-        });
+        const active = Number(btn.dataset.showcaseTrigger) === targetIdx;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      figures.forEach((fig) => {
+        const active = Number(fig.dataset.showcaseFigure) === targetIdx;
+        fig.classList.toggle("hidden", !active);
+      });
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activate(Number(btn.dataset.showcaseTrigger));
       });
     });
-  })();
+  });
 </script>
