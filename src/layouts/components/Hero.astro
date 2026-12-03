@@ -4,7 +4,6 @@ import Icon from "@/components/Icon.astro";
 import PreparationChoices from "@/components/PreparationChoices.astro";
 import UbitRig from "@/components/UbitRig.astro";
 import HolidayAtmosphere from "@/components/HolidayAtmosphere.astro";
-import { seasonalGreeting } from "@/config/seasonal";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
@@ -79,15 +78,6 @@ const logoWidth = (meta: ImageMetadata) =>
       >
         {data.content}
       </p>
-
-      {
-        choices && seasonalGreeting && (
-          <p class="mx-auto mt-4 inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm text-text lg:mx-0">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-            <span>{seasonalGreeting}</span>
-          </p>
-        )
-      }
 
       {
         !choices && (
