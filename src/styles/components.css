@@ -86,17 +86,6 @@
   }
 }
 
-.holiday-snow--paused .holiday-flake {
-  animation-play-state: paused;
-  opacity: 0 !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .holiday-snow-toggle {
-    display: none;
-  }
-}
-
 @keyframes holiday-fall {
   0% {
     transform: translate3d(0, -16px, 0);

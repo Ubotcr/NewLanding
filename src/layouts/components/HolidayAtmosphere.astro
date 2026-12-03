@@ -1,12 +1,6 @@
 ---
 import { isChristmas } from "@/config/seasonal";
 
-interface Props {
-  showPauseControl?: boolean;
-}
-
-const { showPauseControl = true } = Astro.props;
-
 const snowflakes = [
   { left: "6%", size: 4, delay: "0s", duration: "13s", drift: "18px", opacity: 0.35 },
   { left: "14%", size: 3, delay: "-4s", duration: "16s", drift: "-14px", opacity: 0.28 },
@@ -66,7 +60,6 @@ const bulbs = [
       {/* Nieve ambiental sutil (solo activa bajo prefers-reduced-motion: no-preference) */}
       <div
         class="holiday-snow pointer-events-none absolute inset-0 z-0 overflow-hidden"
-        data-holiday-snow
         aria-hidden="true"
       >
         {snowflakes.map((flake) => (
@@ -76,54 +69,6 @@ const bulbs = [
           />
         ))}
       </div>
-
-      {/* Control discreto para pausar animación continua (WCAG 2.2.2) */}
-      {showPauseControl && (
-        <button
-          type="button"
-          class="holiday-snow-toggle absolute right-3 top-3 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-border bg-body/80 px-3 py-1.5 text-xs font-medium text-gray transition-colors hover:border-primary/40 hover:text-text-light"
-          data-snow-toggle
-          aria-label="Pausar animación de nieve"
-        >
-          <span aria-hidden="true">❄</span>
-          <span data-snow-toggle-label>Pausar nieve</span>
-        </button>
-      )}
-
-      <script is:inline>
-        (() => {
-          const toggle = document.querySelector("[data-snow-toggle]");
-          const snow = document.querySelector("[data-holiday-snow]");
-          const label = document.querySelector("[data-snow-toggle-label]");
-          if (!toggle || !snow || !label) return;
-          if (toggle.dataset.bound === "true") return;
-          toggle.dataset.bound = "true";
-
-          let paused = false;
-          try {
-            paused = sessionStorage.getItem("ubot-snow-paused") === "1";
-          } catch (_) {}
-
-          const apply = () => {
-            snow.classList.toggle("holiday-snow--paused", paused);
-            label.textContent = paused ? "Reanudar nieve" : "Pausar nieve";
-            toggle.setAttribute(
-              "aria-label",
-              paused ? "Reanudar animación de nieve" : "Pausar animación de nieve",
-            );
-          };
-
-          apply();
-
-          toggle.addEventListener("click", () => {
-            paused = !paused;
-            try {
-              sessionStorage.setItem("ubot-snow-paused", paused ? "1" : "0");
-            } catch (_) {}
-            apply();
-          });
-        })();
-      </script>
     </>
   )
 }
