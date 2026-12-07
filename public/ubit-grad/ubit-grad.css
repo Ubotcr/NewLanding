@@ -33,8 +33,14 @@
 }
 
 .ubit-rig .layer-santa-pompon {
-    transform-origin: 68% 24%;
+    transform-origin: 310px 124px;
     animation: ubit-sway 5s ease-in-out infinite;
+}
+
+/* Oculta los mechones de torso.webp detrás de la banda de felpa del gorro navideño.
+   Alineado a la línea media de la felpa transformada (translate(-80,0) rotate(-7) scale(1.25)). */
+.ubit-rig[data-hat="christmas"] .layer-torso {
+    clip-path: polygon(0% 34.7%, 100% 23.8%, 100% 100%, 0% 100%);
 }
 
 .ubit-rig .layer-wing-left {

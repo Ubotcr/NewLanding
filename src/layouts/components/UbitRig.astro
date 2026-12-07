@@ -23,7 +23,12 @@ const resolvedHat = resolveUbitHat(hat, defaultUbitHat);
 const label = waving ? resolvedHat.ariaWave : resolvedHat.ariaRest;
 ---
 
-<div class:list={["ubit-rig", className]} role="img" aria-label={label}>
+<div
+  class:list={["ubit-rig", className]}
+  data-hat={resolvedHat.id}
+  role="img"
+  aria-label={label}
+>
   <img class="layer-foot-left" src={`${base}/layers/foot-left.webp`} alt="" aria-hidden="true" loading={loading} draggable="false" />
   <img class="layer-foot-right" src={`${base}/layers/foot-right.webp`} alt="" aria-hidden="true" loading={loading} draggable="false" />
   {/* wing-shadow-* omitidas: las alas v2 las tapan (aportan 1px verificado) */}
@@ -71,40 +76,45 @@ const label = waving ? resolvedHat.ariaWave : resolvedHat.ariaRest;
         <path d="M121 350 L150 353 L148 362 L119 359 Z" fill="#d6c873" />
       </g>
 
-      {/* Gorro navideño flat con sombreado 2 tonos acorde al estilo original */}
-      <g class="layer-santa-hat">
-        {/* Copa roja principal */}
-        <path
-          d="M100 144 C106 74, 152 34, 208 32 C258 30, 294 64, 310 124 C290 132, 276 124, 262 110 C252 100, 240 122, 258 142 Z"
-          fill="#b91c1c"
-        />
-        {/* Sombra derecha suave */}
-        <path
-          d="M208 32 C258 30, 294 64, 310 124 C292 130, 278 124, 266 112 C258 76, 234 46, 208 32 Z"
-          fill="#991b1b"
-        />
-        {/* Borde de felpa crema */}
-        <rect
-          x="84"
-          y="132"
-          width="198"
-          height="34"
-          rx="17"
-          fill="#f1f5f9"
-        />
-        <path
-          d="M96 157 C148 164, 218 164, 270 157 C266 163, 258 166, 248 166 L118 166 C106 166, 100 163, 96 157 Z"
-          fill="#cbd5e1"
-        />
-      </g>
+      {/* Gorro navideño + pompón agrupados para compartir inclinación, escala y posición */}
+      <g
+        class="layer-santa-hat-group"
+        transform="translate(-80 0) rotate(-7) scale(1.25)"
+      >
+        <g class="layer-santa-hat">
+          {/* Copa roja principal */}
+          <path
+            d="M100 144 C106 74, 152 34, 208 32 C258 30, 294 64, 310 124 C290 132, 276 124, 262 110 C252 100, 240 122, 258 142 Z"
+            fill="#b91c1c"
+          />
+          {/* Sombra derecha suave */}
+          <path
+            d="M208 32 C258 30, 294 64, 310 124 C292 130, 278 124, 266 112 C258 76, 234 46, 208 32 Z"
+            fill="#991b1b"
+          />
+          {/* Borde de felpa crema */}
+          <rect
+            x="84"
+            y="132"
+            width="198"
+            height="34"
+            rx="17"
+            fill="#f1f5f9"
+          />
+          <path
+            d="M96 157 C148 164, 218 164, 270 157 C266 163, 258 166, 248 166 L118 166 C106 166, 100 163, 96 157 Z"
+            fill="#cbd5e1"
+          />
+        </g>
 
-      {/* Pompón animado con ubit-sway */}
-      <g class="layer-santa-pompon">
-        <circle cx="312" cy="134" r="20" fill="#f1f5f9" />
-        <path
-          d="M326 122 A20 20 0 0 1 300 150 A18 18 0 0 0 326 122 Z"
-          fill="#cbd5e1"
-        />
+        {/* Pompón animado con ubit-sway en el espacio local del gorro */}
+        <g class="layer-santa-pompon">
+          <circle cx="312" cy="134" r="20" fill="#f1f5f9" />
+          <path
+            d="M326 122 A20 20 0 0 1 300 150 A18 18 0 0 0 326 122 Z"
+            fill="#cbd5e1"
+          />
+        </g>
       </g>
     </svg>
   )}
