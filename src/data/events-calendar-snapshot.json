@@ -196,8 +196,8 @@
     "category": "inscripcion",
     "description": "Proceso donde los estudiantes elegibles eligen y concursan por los cupos de las diferentes carreras.",
     "link": "https://ori.ucr.ac.cr",
-    "calendarStatus": "proximo",
-    "daysRemaining": 36
+    "calendarStatus": "cuenta_regresiva",
+    "daysRemaining": 26
   },
   {
     "id": "2027-01-18-matr-cula-de-primer-ingreso-tec-landing-seed",
@@ -212,7 +212,7 @@
     "description": "Matrícula ordinaria para estudiantes de primer ingreso en el TEC.",
     "link": "https://www.tec.ac.cr",
     "calendarStatus": "proximo",
-    "daysRemaining": 49
+    "daysRemaining": 39
   },
   {
     "id": "2027-01-20-matr-cula-de-primer-ingreso-ucr-y-una-landing-seed",
@@ -228,6 +228,6 @@
     "description": "Proceso de matrícula para los estudiantes admitidos en las carreras de la UCR y la UNA.",
     "link": "https://ori.ucr.ac.cr",
     "calendarStatus": "proximo",
-    "daysRemaining": 51
+    "daysRemaining": 41
   }
 ]

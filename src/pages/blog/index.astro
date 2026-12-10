@@ -19,7 +19,7 @@ const posts = sortByDate(
     await getCollection(
       "blog",
       ({ id, data }) =>
-        !id.startsWith("-") && !id.startsWith("_") && !data.draft,
+        !id.startsWith("-") && !id.startsWith("_") && !data.draft && !data.noindex,
     )
   ).map((p) => ({ frontmatter: p.data, slug: p.id, content: p.body })),
 );

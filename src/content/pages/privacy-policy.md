@@ -5,7 +5,7 @@ description: "Aviso de privacidad sobre el uso de Ubot CR."
 draft: false
 ---
 
-**Última actualización:** Octubre 2026
+**Última actualización:** Diciembre 2026
 
 _Documento informativo mantenido por Ubot. Responsable editorial: Eddie Bermúdez, Desarrollador del Frontend & Landing. Contacto: contacto@ubotcr.com. Te explicamos en lenguaje simple cómo tratamos tus datos._
 
@@ -24,7 +24,7 @@ Si tienes cualquier duda sobre cómo funciona nuestra plataforma, siéntete libr
 - **Soporte:** los mensajes que nos envías a contacto@ubotcr.com para responderte y mejorar.
 - **Técnicos mínimos:** preferencia de tema, idioma y datos agregados de uso. No recogemos tu ubicación exacta, ni tus contactos, ni tus archivos sin que los subas tú.
 
-Usamos tus datos solo para darte el servicio, mantener tu cuenta segura y entender de forma agregada qué funciona. No vendemos tus datos ni los compartimos con anunciantes.
+Usamos tus datos solo para darte el servicio, mantener tu cuenta segura y entender de forma agregada qué funciona. No vendemos tus datos personales ni compartimos tu cuenta o historial de estudio con anunciantes; no obstante, cuando se muestran anuncios en el sitio, proveedores externos como Google utilizan cookies publicitarias según se detalla en la sección de Cookies.
 
 ## Cuánto tiempo guardamos tus datos
 
@@ -44,7 +44,8 @@ Este sitio usa cookies propias y de terceros para funcionar, recordar tus prefer
 
 - **Necesarias:** sesión, tema visual, seguridad. Sin estas el sitio no funciona.
 - **Analítica:** Google Analytics 4 (ver abajo). Podés rechazarlas desde tu navegador sin perder el acceso al contenido.
-- **Publicitarias (a futuro):** si activamos anuncios, proveedores como Google usarán cookies para mostrar publicidad según tus visitas. Podés inhabilitar la personalización en [Configuración de anuncios de Google](https://www.google.com/settings/ads).
+- **Publicidad (Google AdSense y terceros):** Utilizamos proveedores externos, incluido Google, para mostrar anuncios en este sitio. Google y sus socios publicitarios usan cookies (incluida la cookie de publicidad de Google / DoubleClick) para publicar anuncios basados en tus visitas anteriores a ubotcr.com y a otros sitios web en Internet.
+- **Cómo inhabilitar la publicidad personalizada:** Podés desactivar la publicidad personalizada de Google en la [Configuración de anuncios de Google](https://adssettings.google.com/). También podés inhabilitar el uso de cookies de proveedores externos para publicidad personalizada en [aboutads.info](https://www.aboutads.info/choices/) o desde la configuración de tu navegador.
 
 Gestionás o borrás cookies desde la configuración de tu navegador en cualquier momento.
 

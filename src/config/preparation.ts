@@ -9,7 +9,7 @@ export const preparation = {
       app: "https://estandarizadas.ubotcr.com",
       entryLabel: "Entrar a Estandarizadas",
       description:
-        "Prepará Matemáticas para las Pruebas Nacionales Estandarizadas con práctica por tema, tutor y materiales de repaso, según disponibilidad.",
+        "Prepará Matemáticas para las Pruebas Nacionales Estandarizadas con práctica por tema, tutor y materiales de repaso habilitados en el catálogo.",
     },
     {
       id: "admision",
