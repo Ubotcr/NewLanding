@@ -63,6 +63,55 @@ try {
         await evaluate(`document.querySelector('#menu-toggle').click()`);
         assert.equal(await evaluate(`document.querySelector('#menu-toggle').getAttribute('aria-expanded')`),'true');
         assert.equal(await evaluate(`document.querySelector('#mobile-menu').inert`),false);
+      } else if (route === '/') {
+        const moveMouse = (x, y) => send('Input.dispatchMouseEvent', {type: 'mouseMoved', x, y, pointerType: 'mouse'});
+        const rects = await evaluate(`(() => {
+          const items = Array.from(document.querySelectorAll('[data-dropdown]'));
+          return items.slice(0, 2).map(el => {
+            const t = el.querySelector('[data-dropdown-trigger]').getBoundingClientRect();
+            const m = el.querySelector('[data-dropdown-menu]').getBoundingClientRect();
+            const a = el.querySelector('[data-dropdown-menu] a').getBoundingClientRect();
+            return {
+              trigger: {x: t.left + t.width / 2, y: t.top + t.height / 2, bottom: t.bottom},
+              menu: {left: m.left, right: m.right, top: m.top},
+              link: {x: a.left + a.width / 2, y: a.top + a.height / 2},
+            };
+          });
+        })()`);
+        assert.ok(rects.length >= 2, 'Expected at least 2 desktop navbar dropdowns');
+        const [first, second] = rects;
+        const gapY = (first.trigger.bottom + first.menu.top) / 2;
+
+        // Hovering the closed gap must not open the dropdown.
+        await moveMouse(first.trigger.x, gapY);
+        assert.equal(await evaluate(`document.querySelectorAll('[data-dropdown]')[0].dataset.open`), undefined);
+
+        // Hovering the trigger opens the dropdown.
+        await moveMouse(first.trigger.x, first.trigger.y);
+        assert.equal(await evaluate(`document.querySelectorAll('[data-dropdown]')[0].dataset.open`), 'true');
+
+        // Pausing in the vertical gap (center and right side of menu) keeps it open past CLOSE_DELAY_MS.
+        await moveMouse(first.trigger.x, gapY);
+        await new Promise(r => setTimeout(r, 200));
+        assert.equal(await evaluate(`document.querySelectorAll('[data-dropdown]')[0].dataset.open`), 'true', 'Dropdown closed while hovering vertical gap');
+
+        await moveMouse(first.menu.right - 20, gapY);
+        await new Promise(r => setTimeout(r, 200));
+        assert.equal(await evaluate(`document.querySelectorAll('[data-dropdown]')[0].dataset.open`), 'true', 'Dropdown closed while hovering diagonal gap over menu width');
+
+        // Moving into the menu link keeps it open.
+        await moveMouse(first.link.x, first.link.y);
+        assert.equal(await evaluate(`document.querySelectorAll('[data-dropdown]')[0].dataset.open`), 'true');
+
+        // Moving to a sibling dropdown switches immediately.
+        await moveMouse(second.trigger.x, second.trigger.y);
+        assert.equal(await evaluate(`document.querySelectorAll('[data-dropdown]')[0].dataset.open`), undefined, 'Previous dropdown should close immediately when entering sibling');
+        assert.equal(await evaluate(`document.querySelectorAll('[data-dropdown]')[1].dataset.open`), 'true');
+
+        // Leaving closes after the grace period.
+        await moveMouse(10, 400);
+        await new Promise(r => setTimeout(r, 200));
+        assert.equal(await evaluate(`document.querySelectorAll('[data-dropdown]')[1].dataset.open`), undefined, 'Dropdown should close after leaving');
       }
     }
   }
