@@ -89,21 +89,23 @@ const main: NavItem[] = [
                         class="text-base transition-transform group-data-[open=true]:rotate-180"
                       />
                     </button>
-                    <ul
-                      class="pointer-events-none invisible absolute left-0 top-full z-50 mt-1 min-w-48 origin-top-left scale-95 rounded-lg border border-border bg-card p-1 opacity-0 shadow-lg transition-[opacity,transform,visibility] duration-150 before:absolute before:inset-x-0 before:bottom-full before:h-1.5 before:content-[''] group-data-[open=true]:pointer-events-auto group-data-[open=true]:visible group-data-[open=true]:scale-100 group-data-[open=true]:opacity-100"
-                      data-dropdown-menu
-                    >
-                      {item.children.map((child) => (
-                        <li>
-                          <a
-                            href={child.url}
-                            class="block whitespace-nowrap rounded-md px-3 py-2 text-sm text-gray transition-colors hover:bg-body hover:text-text-light"
-                          >
-                            {child.name}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
+                    <div class="pointer-events-none invisible absolute left-0 top-full z-50 pt-1 transition-[visibility] duration-75 group-data-[open=true]:pointer-events-auto group-data-[open=true]:visible group-data-[open=true]:duration-0">
+                      <ul
+                        class="min-w-48 origin-top-left scale-95 rounded-lg border border-border bg-card p-1 opacity-0 shadow-lg transition-[opacity,scale] duration-75 ease-in group-data-[open=true]:scale-100 group-data-[open=true]:opacity-100 group-data-[open=true]:duration-150 group-data-[open=true]:ease-out"
+                        data-dropdown-menu
+                      >
+                        {item.children.map((child) => (
+                          <li>
+                            <a
+                              href={child.url}
+                              class="block whitespace-nowrap rounded-md px-3 py-2 text-sm text-gray transition-colors hover:bg-body hover:text-text-light"
+                            >
+                              {child.name}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 ) : (
                   <a
@@ -332,7 +334,7 @@ const main: NavItem[] = [
   const dropdownControllers = new Map<HTMLElement, { closeNow: () => void }>();
 
   function initDropdowns() {
-    const CLOSE_DELAY_MS = 120;
+    const CLOSE_DELAY_MS = 45;
 
     document.querySelectorAll<HTMLElement>("[data-dropdown]").forEach((li) => {
       if (li.dataset.dropdownReady === "true") return;
