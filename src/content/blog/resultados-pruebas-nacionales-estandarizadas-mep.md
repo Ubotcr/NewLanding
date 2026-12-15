@@ -32,11 +32,11 @@ Calma. En esta guía te explicamos en lenguaje simple **cómo consultar tu resul
 
 Las calificaciones individuales se consultan en línea en el portal oficial de la Dirección de Gestión y Evaluación de la Calidad (DGEC): **[portaldgec.mep.go.cr](https://portaldgec.mep.go.cr/)**.
 
-1. **Entrá a [portaldgec.mep.go.cr](https://portaldgec.mep.go.cr/).** Si es la primera vez que ingresás en este periodo de entrega, dale al botón **«Registrarse»**.
+1. **Entrá a [portaldgec.mep.go.cr](https://portaldgec.mep.go.cr/).** Si es la primera vez que ingresás en este periodo de entrega, dale al botón **"Registrarse"**.
 2. **Elegí tu tipo de identificación** (Nacional, Extranjero/DIMEX o Pasaporte) y escribí tu número tal como aparece en tu registro del colegio.
 3. **Colocá un correo personal que sí revisés.** El sistema te va a enviar un **código de acceso numérico** a ese correo. Revisá también la carpeta de *Spam* o *Correo no deseado*.
 4. **Iniciá sesión con tu correo y ese código** para ver tu reporte por asignatura.
-5. **¿Perdiste el código?** En la misma pantalla de ingreso está la opción **«Recuperar código»** para pedir uno nuevo.
+5. **¿Perdiste el código?** En la misma pantalla de ingreso está la opción **"Recuperar código"** para pedir uno nuevo.
 
 > **Consejo práctico:** apenas logrés entrar, descargá o guardá una captura de tu reporte. Si el sitio está lento el primer día, esperá unos minutos e intentá de nuevo; no significa que tu nota haya desaparecido.
 
