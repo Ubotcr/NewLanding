@@ -2,7 +2,7 @@
 title: "Dónde informarse bien: recursos oficiales, ferias vocacionales y más"
 meta_title: "Recursos oficiales para informarse sobre la admisión y las carreras (UCR, UNA, TEC)"
 description: "Los sitios oficiales, ferias vocacionales y canales confiables para informarte sobre admisión, carreras y becas — y cómo evitar la desinformación."
-updated: 2026-11-02
+updated: 2026-12-14
 date: 2026-07-16T13:00:00Z
 image: "/images/promo/galeriaArchivos.png"
 category: "Recursos"
@@ -86,5 +86,6 @@ Y ojo con el detalle que más confunde: **cada proceso se nombra por dos años**
 - Para elegir **carrera**: ferias vocacionales y oficinas de orientación.
 - Para **becas y residencias**: las oficinas de becas de cada universidad.
 - Ante cualquier dato de redes: **verificá contra la fuente oficial**.
+- Si ya recibiste tus resultados y buscás además **recursos estudiantiles de boca en boca** (referencias de profesores, grupos de alquileres/roomies y comunidades de primer ingreso), pasate por nuestra guía de [qué hacer después de los resultados de admisión](/blog/que-hacer-despues-resultados-admision-carrera-becas-matricula).
 
 ¿Ya sabés a qué le vas a tirar? Entonces lo que sigue es prepararte para el examen — y ahí entra [Ubot](https://chat.ubotcr.com): práctica gratis con formato real, chat para resolver dudas y rankings para mantener el ritmo.

@@ -2,7 +2,7 @@
 title: "Becas en la U pública: cómo funcionan y cómo solicitarlas"
 meta_title: "Becas socioeconómicas UCR, UNA y TEC: categorías, requisitos y cómo aplicar"
 description: "El sistema de becas de la UCR, la UNA y el TEC explicado fácil: categorías, qué cubren, cómo se solicitan y dónde encontrar la información oficial."
-updated: 2026-11-02
+updated: 2026-12-14
 date: 2026-07-16T10:00:00Z
 sources:
   - title: "Beca socioeconómica UCR"
@@ -104,4 +104,4 @@ Primero hay que entrar, eso sí. Si todavía estás preparando el examen de admi
 
 ## Mientras tanto, prepara el examen
 
-La admisión y la beca son trámites distintos; organizá ambos. Practica con [cómo prepararte para la PAA](/blog/como-prepararse-paa), revisa el [cronograma](/blog/cronograma-admision-ucr-una-tec-2026-2027) y las [fechas](/calendario), y mide tu nivel con el [diagnóstico gratuito](/blog/examen-diagnostico-admision-gratis).
+La admisión y la beca son trámites distintos; organizá ambos. Si ya tenés tus resultados de admisión, revisá [qué hacer después (carrera, cambios, becas y matrícula)](/blog/que-hacer-despues-resultados-admision-carrera-becas-matricula). Si vas al próximo ciclo, practicá con [cómo prepararte para la PAA](/blog/como-prepararse-paa), revisá el [cronograma](/blog/cronograma-admision-ucr-una-tec-2026-2027) y las [fechas](/calendario), y medí tu nivel con el [diagnóstico gratuito](/blog/examen-diagnostico-admision-gratis).

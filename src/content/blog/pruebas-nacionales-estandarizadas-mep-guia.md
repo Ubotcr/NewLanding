@@ -2,7 +2,7 @@
 title: "Pruebas Nacionales Estandarizadas del MEP: qué son y cómo prepararte"
 meta_title: "Pruebas Estandarizadas MEP 2026: asignaturas, formato y preparación"
 description: "Qué son las Pruebas Nacionales Estandarizadas del MEP, qué asignaturas evalúan, cómo es el formato y cómo prepararte sin estrés."
-updated: 2026-12-10
+updated: 2026-12-14
 date: 2026-10-13T09:00:00Z
 sources:
   - title: "Preguntas frecuentes oficiales DGEC 2026"
@@ -95,4 +95,4 @@ En undécimo año es común preparar las Pruebas Nacionales Estandarizadas y la 
 - **Ignorar Español.** La comprensión lectora y la producción escrita se entrenan leyendo con atención y escribiendo, no solo repasando definiciones.
 - **No revisar la convocatoria oficial de tu año.** Fechas, materiales permitidos y lineamientos pueden ajustarse entre convocatorias; confirmalos siempre en los documentos de la DGEC.
 
-¿Empezando por Matemáticas? Pasate por nuestra [guía de Matemáticas para estandarizadas](/blog/matematicas-estandarizadas-como-prepararse), probá la [práctica sin cuenta de Estandarizadas](/estandarizadas/practica) y después conocé el [piloto de Matemáticas de Ubot Estandarizadas](/estandarizadas) para elegir tu próxima práctica entre los temas disponibles.
+¿Empezando por Matemáticas? Pasate por nuestra [guía de Matemáticas para estandarizadas](/blog/matematicas-estandarizadas-como-prepararse), probá la [práctica sin cuenta de Estandarizadas](/estandarizadas/practica) y después conocé el [piloto de Matemáticas de Ubot Estandarizadas](/estandarizadas) para elegir tu próxima práctica entre los temas disponibles. Si ya presentaste las pruebas y querés revisar tu reporte, niveles de desempeño, apelación o ampliación, seguí con nuestra [guía de resultados de las Pruebas Nacionales Estandarizadas del MEP](/blog/resultados-pruebas-nacionales-estandarizadas-mep).

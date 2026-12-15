@@ -1,36 +1,5 @@
 [
   {
-    "id": "2026-11-15-resultados-de-admisi-n-tec-landing-seed",
-    "slug": "2026-11-15-resultados-de-admision-tec",
-    "title": "Resultados de Admisión TEC",
-    "start": "2026-11-15",
-    "end": "2026-11-15",
-    "universities": [
-      "TEC"
-    ],
-    "category": "resultado",
-    "description": "Publicación de la nota de admisión y lista de elegibles para las diferentes carreras del TEC (fecha aproximada).",
-    "link": "https://www.tec.ac.cr",
-    "calendarStatus": "cuenta_regresiva",
-    "daysRemaining": 14
-  },
-  {
-    "id": "2026-11-28-resultados-de-admisi-n-ucr-y-una-landing-seed",
-    "slug": "2026-11-28-resultados-de-admision-ucr-y-una",
-    "title": "Resultados de Admisión UCR y UNA",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "universities": [
-      "UCR",
-      "UNA"
-    ],
-    "category": "resultado",
-    "description": "Publicación de los promedios de admisión para la UCR y la UNA (fecha aproximada).",
-    "link": "https://www.admision.ac.cr",
-    "calendarStatus": "cuenta_regresiva",
-    "daysRemaining": 27
-  },
-  {
     "id": "2027-01-05-concurso-a-carrera-e-ingreso-ucr-una-landing-seed",
     "slug": "2027-01-05-concurso-a-carrera-e-ingreso-ucr-una",
     "title": "Concurso a carrera e ingreso UCR/UNA",
@@ -43,8 +12,8 @@
     "category": "inscripcion",
     "description": "Proceso donde los estudiantes elegibles eligen y concursan por los cupos de las diferentes carreras.",
     "link": "https://ori.ucr.ac.cr",
-    "calendarStatus": "proximo",
-    "daysRemaining": 65
+    "calendarStatus": "cuenta_regresiva",
+    "daysRemaining": 22
   },
   {
     "id": "2027-01-18-matr-cula-de-primer-ingreso-tec-landing-seed",
@@ -59,7 +28,7 @@
     "description": "Matrícula ordinaria para estudiantes de primer ingreso en el TEC.",
     "link": "https://www.tec.ac.cr",
     "calendarStatus": "proximo",
-    "daysRemaining": 78
+    "daysRemaining": 35
   },
   {
     "id": "2027-01-20-matr-cula-de-primer-ingreso-ucr-y-una-landing-seed",
@@ -75,6 +44,6 @@
     "description": "Proceso de matrícula para los estudiantes admitidos en las carreras de la UCR y la UNA.",
     "link": "https://ori.ucr.ac.cr",
     "calendarStatus": "proximo",
-    "daysRemaining": 80
+    "daysRemaining": 37
   }
 ]
