@@ -34,11 +34,10 @@ jobs:
           EVENTS_API_URL: https://api.ubotcr.com
           PUBLIC_EVENTS_API_URL: https://api.ubotcr.com
         run: pnpm run build
-      - name: Validate SEO and generate hosting function
+      - name: Validate SEO
         run: |
           pnpm run check
           pnpm run seo:check
-          pnpm run hosting:build
       - name: Check rendered pages on desktop and mobile
         timeout-minutes: 5
         run: pnpm run seo:browser
@@ -54,13 +53,6 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 7
-      - uses: actions/upload-artifact@v4
-        with:
-          name: landing-hosting
-          path: |
-            hosting/landing-routes.js
-            docs/aws/landing-headers.js
-          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: seo-smoke
